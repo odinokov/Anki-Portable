@@ -1,0 +1,10 @@
+*.bat text eol=crlf
+*.ico binary
+*.png binary
+
+# Left out of the release zip (build/Build-Release.sh)
+/.agent-out export-ignore
+/.claude export-ignore
+/.github export-ignore
+/tests export-ignore
+/HANDOFF.md export-ignore

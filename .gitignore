@@ -1,0 +1,14 @@
+# Downloaded app and user data
+/App/Anki/
+/App/Anki.new/
+/App/Anki.old/
+/Data/
+
+# Updater work folder and lock
+/_w/
+/App/update.lock
+/App/update.journal
+
+# Agent work files
+/.agent-out/
+__pycache__/

@@ -1,0 +1,9 @@
+AnkiPortable.exe is built from the PortableApps.com Launcher 2.2.9 with the
+files in App/AppInfo (build/Build-Launcher.ps1). The Launcher is licensed under
+the GNU GPL version 2 or later: see PortableApps.comLauncher-GPL.txt.
+
+Source of the Launcher: folder Other/Source inside
+https://download2.portableapps.com/portableapps/PortableApps.comLauncher/PortableApps.comLauncher_2.2.9.paf.exe
+SHA-256 7bc93e47b885d5e953fa2082a2e65169ae98128026ac4d747f774a23bd01345b
+The file is a 7-Zip readable archive.
+Project page: https://portableapps.com/apps/development/portableapps.com_launcher

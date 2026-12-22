@@ -1,0 +1,40 @@
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build and check the zip
+        run: sh build/Build-Release.sh "Anki-Portable-$GITHUB_REF_NAME.zip"
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          zip="Anki-Portable-$GITHUB_REF_NAME.zip"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+              echo "A release for $GITHUB_REF_NAME exists already. Delete it, then run this job again." >&2
+              exit 1
+          fi
+          {
+              echo "SHA-256"
+              echo
+              echo '```'
+              sha256sum "$zip"
+              unzip -p "$zip" Anki-Portable/AnkiPortable.exe | sha256sum | sed 's/-$/AnkiPortable.exe/'
+              echo '```'
+          } > notes.md
+          cat notes.md
+          gh release create "$GITHUB_REF_NAME" "$zip" --draft --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md
